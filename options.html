@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Control room · Chrome Lock</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/lock-screen.css">
+  <link rel="stylesheet" href="styles/options.css">
+</head>
+<body class="options-body">
+  <div class="control">
+    <aside class="rail">
+      <div class="rail__top">
+        <div class="brand-lockup brand-lockup--light">
+          <span data-brand-mark></span>
+          <span class="brand-word">Chrome <em>Lock</em></span>
+        </div>
+        <p class="rail__tag">Control room</p>
+      </div>
+
+      <div class="rail-status">
+        <div class="rail-seal" aria-hidden="true">
+          <span class="rail-seal__ticks"></span>
+          <span class="rail-seal__ring"></span>
+          <span class="rail-seal__core">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.35" fill="currentColor"/><path d="M12 16.6v1.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+        </div>
+        <p class="eyebrow rail-status__eyebrow">Profile status</p>
+        <p class="rail-status__title" id="railStatusTitle">Unsealed</p>
+        <p class="rail-status__meta" id="railStatusMeta">Open · your seal is ready</p>
+      </div>
+
+      <nav class="rail-nav" aria-label="Control room sections">
+        <a href="#autoLock" class="rail-link is-active" data-nav="autoLock"><span>01</span> Auto-lock</a>
+        <a href="#blocked" class="rail-link" data-nav="blocked"><span>02</span> Blocked sites</a>
+        <a href="#security" class="rail-link" data-nav="security"><span>03</span> Credentials</a>
+        <a href="#activity" class="rail-link" data-nav="activity"><span>04</span> Activity</a>
+        <a href="#danger" class="rail-link" data-nav="danger"><span>05</span> Turn off</a>
+      </nav>
+
+      <div class="rail__bottom">
+        <div class="rail-shortcut">
+          <span>Quick seal</span>
+          <span class="rail-keys" id="railShortcut" aria-label="Keyboard shortcut"></span>
+        </div>
+        <button type="button" id="railLockBtn" class="btn btn--ember-solid btn--block">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <span data-label>Seal profile now</span>
+        </button>
+        <p class="rail__fine">Local profile vault · v1.1</p>
+      </div>
+    </aside>
+
+    <main class="paper">
+      <header class="paper-header">
+        <div class="paper-header__copy">
+          <p class="eyebrow">Control room <span class="sep">/</span> Profile security</p>
+          <h1 class="paper-title">Your profile, <em>under seal.</em></h1>
+          <p class="paper-lede">Set how Chrome Lock behaves, keep a list of blocked addresses, rotate your credentials, and review recent activity — all stored on this device.</p>
+        </div>
+        <div class="paper-header__meta">
+          <span class="status-chip status-chip--open" id="headerStatus"><i></i> Unsealed</span>
+          <span class="paper-header__since" id="protectedSince">Protected since —</span>
+        </div>
+      </header>
+
+      <div class="sections">
+        <!-- 01 · Auto-lock -->
+        <section id="autoLock" class="panel" aria-labelledby="autoLockTitle">
+          <div class="panel__head">
+            <span class="panel__index">01</span>
+            <div class="panel__headcopy">
+              <div class="panel__kicker">
+                <p class="eyebrow eyebrow--ember">Auto-lock</p>
+                <span class="panel-saved" id="settingsSaved" role="status"></span>
+              </div>
+              <h2 id="autoLockTitle" class="panel__title">When should Chrome <em>close up?</em></h2>
+              <p class="panel__lede">Chrome Lock counts inactivity from your last tap, click, or keystroke in any tab. When the timer runs out, every window is covered at once.</p>
+            </div>
+          </div>
+
+          <div class="timeout-tiles" id="timeoutTiles" role="radiogroup" aria-label="Auto-lock timeout"></div>
+          <p class="auto-lock-summary" id="autoLockSummary"></p>
+
+          <div class="panel__rows">
+            <label class="setting-row">
+              <span class="switch__copy">
+                <span class="switch__title">Seal when Chrome starts</span>
+                <span class="switch__desc">Opening the browser always begins behind the lock screen.</span>
+              </span>
+              <span class="switch__control">
+                <input type="checkbox" id="optLockOnStart" aria-label="Lock when Chrome starts">
+                <span class="switch__track"></span>
+              </span>
+            </label>
+            <label class="setting-row">
+              <span class="switch__copy">
+                <span class="switch__title">Seal when my screen locks</span>
+                <span class="switch__desc">As soon as the computer sleeps, locks, or the screensaver starts.</span>
+              </span>
+              <span class="switch__control">
+                <input type="checkbox" id="optLockOnScreen" aria-label="Lock when the screen locks">
+                <span class="switch__track"></span>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- 02 · Blocked sites -->
+        <section id="blocked" class="panel panel--blocked" aria-labelledby="blockedTitle">
+          <div class="panel__head">
+            <span class="panel__index">02</span>
+            <div class="panel__headcopy">
+              <div class="panel__kicker">
+                <p class="eyebrow eyebrow--ember">Blocked addresses</p>
+                <span class="panel-saved" id="blockSaved" role="status"></span>
+              </div>
+              <h2 id="blockedTitle" class="panel__title">Some doors stay <em>shut.</em></h2>
+              <p class="panel__lede">Add a website or a specific URL. Opening it asks for your password or PIN first. Once unlocked, that address stays open in the tab until the tab is closed — every new tab starts sealed again.</p>
+            </div>
+          </div>
+
+          <form class="block-form" id="blockForm" novalidate>
+            <label class="form-label" for="blockInput">Block a website or URL <span class="form-label__hint">Domain or address</span></label>
+            <div class="block-form__row">
+              <div class="block-input-wrap">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 13.8a4 4 0 0 0 5.66 0l2.9-2.9a4 4 0 0 0-5.66-5.66l-1.3 1.3M13.8 10.2a4 4 0 0 0-5.66 0l-2.9 2.9a4 4 0 0 0 5.66 5.66l1.3-1.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input class="text-input text-input--plain block-input" id="blockInput" name="block" type="text" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="2048" placeholder="example.com   ·   https://example.com/shorts/*" aria-describedby="blockHint blockError">
+              </div>
+              <button type="submit" class="btn btn--primary block-form__submit" id="blockAddBtn">
+                <span data-label>Block address</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="block-hint" id="blockHint">A domain like <code>youtube.com</code> blocks the site and every subdomain. A full URL like <code>https://example.com/feed</code> blocks that path and everything under it; add <code>*</code> to match anything.</p>
+            <p class="block-error" id="blockError" role="alert" aria-live="assertive"></p>
+          </form>
+
+          <div class="block-bar">
+            <p class="block-count" id="blockCount" aria-live="polite">0 addresses blocked</p>
+            <div class="block-bar__actions">
+              <button type="button" class="btn btn--outline btn--sm" id="blockExportBtn" title="Download your block list as a JSON file">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-label>Export</span>
+              </button>
+              <button type="button" class="btn btn--outline btn--sm" id="blockImportBtn" title="Import a block list file and merge it into this list">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.5 9 12 4.5 16.5 9M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-label>Import</span>
+              </button>
+              <button type="button" class="btn btn--ghost btn--sm block-clear" id="blockClearBtn" title="Remove every blocked address">Clear all</button>
+              <input type="file" id="blockImportFile" accept=".json,application/json,.txt,text/plain" hidden>
+            </div>
+          </div>
+          <p class="block-import-note" id="blockImportNote" role="status" hidden></p>
+          <ul class="block-list" id="blockList" aria-label="Blocked addresses"></ul>
+        </section>
+
+        <!-- 03 · Credentials -->
+        <section id="security" class="panel" aria-labelledby="securityTitle">
+          <div class="panel__head">
+            <span class="panel__index">03</span>
+            <div class="panel__headcopy">
+              <div class="panel__kicker">
+                <p class="eyebrow eyebrow--ember">Credentials</p>
+              </div>
+              <h2 id="securityTitle" class="panel__title">Two ways in. <em>One strong seal.</em></h2>
+              <p class="panel__lede">Either credential opens the profile. Both are salted and hashed with PBKDF2 before being stored, so neither can be read back out of your browser.</p>
+            </div>
+          </div>
+
+          <div class="cred-grid">
+            <article class="cred-panel">
+              <div class="cred-panel__top">
+                <span class="cred-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11.6 12h9M17 12v3.2M20.5 12v2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </span>
+                <span class="cred-tag">Primary key</span>
+              </div>
+              <h3 class="cred-title">Password</h3>
+              <p class="cred-desc">At least 8 characters. Choose a phrase that is long, personal, and hard for anyone else to guess.</p>
+              <div class="cred-panel__foot">
+                <span class="cred-updated" data-cred-updated="password">Updated —</span>
+                <button type="button" class="btn btn--outline btn--sm" data-change-credential="password">Change password</button>
+              </div>
+            </article>
+
+            <article class="cred-panel">
+              <div class="cred-panel__top">
+                <span class="cred-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="12" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/></svg>
+                </span>
+                <span class="cred-tag">Quick key</span>
+              </div>
+              <h3 class="cred-title">PIN</h3>
+              <p class="cred-desc">4 to 8 digits for a faster way in. Six digits or more makes the quick key meaningfully harder to guess.</p>
+              <div class="cred-panel__foot">
+                <span class="cred-updated" data-cred-updated="pin">Updated —</span>
+                <button type="button" class="btn btn--outline btn--sm" data-change-credential="pin">Change PIN</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="security-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v5.4c0 4.4-2.8 7.6-7 9.4-4.2-1.8-7-5-7-9.4V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.1 2.1 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p><strong>No recovery, by design.</strong> Chrome Lock has no account, no email reset, and no backdoor. If you forget both credentials, the only way past the seal is to uninstall the extension.</p>
+          </div>
+        </section>
+
+        <!-- 04 · Activity -->
+        <section id="activity" class="panel" aria-labelledby="activityTitle">
+          <div class="panel__head">
+            <span class="panel__index">04</span>
+            <div class="panel__headcopy">
+              <div class="panel__kicker">
+                <p class="eyebrow eyebrow--ember">Activity</p>
+              </div>
+              <h2 id="activityTitle" class="panel__title">A short memory of <em>the seal.</em></h2>
+              <p class="panel__lede">The last 30 lock, unlock, blocked-site, and settings events, kept only in this browser. No browsing history is ever recorded.</p>
+            </div>
+          </div>
+          <ol class="activity-list" id="activityList"></ol>
+        </section>
+
+        <!-- 05 · Turn off -->
+        <section id="danger" class="panel panel--danger" aria-labelledby="dangerTitle">
+          <div class="danger-row">
+            <div>
+              <p class="eyebrow eyebrow--ember">Turn off Chrome Lock</p>
+              <h2 id="dangerTitle" class="danger-title">Remove the seal</h2>
+              <p class="danger-desc">Deletes your password, PIN, and blocked addresses from this browser and stops all automatic locking. Your open tabs are left exactly as they are.</p>
+            </div>
+            <button type="button" id="disableBtn" class="btn btn--danger-outline">Turn off lock</button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="paper-footer">
+        <span>Chrome Lock · v1.1.0</span>
+        <span>No accounts · no cloud · no tracking</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Full-screen lock veil shown if the profile seals while this page is open -->
+  <div id="lockVeil" class="lock-veil" hidden></div>
+
+  <!-- Clear block list dialog -->
+  <dialog id="clearBlockDialog" class="modal modal--danger" aria-labelledby="clearBlockDialogTitle">
+    <div class="modal__body">
+      <div class="modal__top">
+        <div>
+          <p class="eyebrow eyebrow--ember">Blocked addresses</p>
+          <h2 class="modal__title" id="clearBlockDialogTitle">Clear the block list?</h2>
+          <p class="modal__lede" id="clearBlockLede">This removes every blocked address from this browser. Tabs you already unlocked stay open until they are closed.</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="clearBlockCloseBtn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" id="clearBlockCancelBtn">Keep my list</button>
+        <button type="button" class="btn btn--danger" id="clearBlockConfirmBtn">Clear list</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Change credential dialog -->
+  <dialog id="credentialDialog" class="modal" aria-labelledby="credDialogTitle">
+    <div class="modal__body">
+      <div class="modal__top">
+        <div>
+          <p class="eyebrow eyebrow--ember" id="credDialogEyebrow">Security · Password</p>
+          <h2 class="modal__title" id="credDialogTitle">Change password</h2>
+          <p class="modal__lede" id="credDialogLede">Confirm it’s you first, then choose a new password. Your PIN keeps working as before.</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="credCloseBtn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <form id="credForm" class="modal__form" novalidate>
+        <div class="modal__section-label">Confirm it’s you</div>
+        <div class="mini-segment" id="credVerifyGroup" role="group" aria-label="Verify with">
+          <button type="button" data-verify="password" class="is-active">Current password</button>
+          <button type="button" data-verify="pin">Current PIN</button>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="credCurrent" id="credCurrentLabel">Current password</label>
+          <div class="input-wrap">
+            <input class="text-input" id="credCurrent" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your current password">
+            <button class="icon-btn reveal-btn" type="button" data-reveal="credCurrent" data-noun="password" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal__section-label" id="credNewSectionLabel">New password</div>
+        <div class="form-field">
+          <label class="form-label" for="credNew" id="credNewLabel">New password</label>
+          <div class="input-wrap">
+            <input class="text-input" id="credNew" type="password" autocomplete="new-password" maxlength="128" placeholder="At least 8 characters">
+            <button class="icon-btn reveal-btn" type="button" data-reveal="credNew" data-noun="password" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+          <p class="field-hint" id="credNewHint">Use 12+ characters with a mix of words, numbers, and symbols for a stronger seal.</p>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="credConfirm" id="credConfirmLabel">Confirm new password</label>
+          <div class="input-wrap">
+            <input class="text-input" id="credConfirm" type="password" autocomplete="new-password" maxlength="128" placeholder="Type it once more">
+            <button class="icon-btn reveal-btn" type="button" data-reveal="credConfirm" data-noun="password" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="modal__error" id="credError" role="alert" aria-live="assertive"></p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="credCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="credSubmitBtn">
+            <span data-label>Update password</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Turn off lock dialog -->
+  <dialog id="disableDialog" class="modal modal--danger" aria-labelledby="disableDialogTitle">
+    <div class="modal__body">
+      <div class="modal__top">
+        <div>
+          <p class="eyebrow eyebrow--ember">Remove the seal</p>
+          <h2 class="modal__title" id="disableDialogTitle">Turn off Chrome Lock?</h2>
+          <p class="modal__lede">This deletes your password, PIN, and blocked addresses from this browser and stops all automatic locking. Open tabs are not touched. You can set it up again later.</p>
+        </div>
+        <button type="button" class="icon-btn modal__close" id="disableCloseBtn" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <form id="disableForm" class="modal__form" novalidate>
+        <div class="modal__section-label">Confirm it’s you</div>
+        <div class="mini-segment" id="disableVerifyGroup" role="group" aria-label="Verify with">
+          <button type="button" data-verify="password" class="is-active">Current password</button>
+          <button type="button" data-verify="pin">Current PIN</button>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="disableCurrent" id="disableCurrentLabel">Current password</label>
+          <div class="input-wrap">
+            <input class="text-input" id="disableCurrent" type="password" autocomplete="current-password" maxlength="128" placeholder="Enter your current password">
+            <button class="icon-btn reveal-btn" type="button" data-reveal="disableCurrent" data-noun="password" aria-label="Show password" title="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="callout callout--danger">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 21 19H3L12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.3v4.4M12 16.2v.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <p>Auto-lock and the startup seal will be switched off immediately. Any tabs that are already locked would still need your password or PIN.</p>
+        </div>
+        <p class="modal__error" id="disableError" role="alert" aria-live="assertive"></p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="disableCancelBtn">Keep my seal</button>
+          <button type="submit" class="btn btn--danger" id="disableSubmitBtn">
+            <span data-label>Turn off lock</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="optionsToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/lock-markup.js"></script>
+  <script type="module" src="scripts/options.js"></script>
+</body>
+</html>

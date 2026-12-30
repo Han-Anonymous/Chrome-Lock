@@ -1,0 +1,10 @@
+# Local test scaffolding and browser profiles
+tests-tmp/
+node_modules/
+
+# Packaging output
+*.zip
+
+# OS cruft
+.DS_Store
+Thumbs.db

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Set up · Chrome Lock</title>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/setup.css">
+</head>
+<body class="setup-body">
+  <div class="setup-shell">
+    <aside class="setup-poster" aria-label="About Chrome Lock">
+      <div class="poster-ambient" aria-hidden="true">
+        <span class="poster-glow"></span>
+        <span class="poster-grid"></span>
+        <span class="poster-watermark">VAULT</span>
+      </div>
+      <header class="poster-top">
+        <div class="brand-lockup brand-lockup--light">
+          <span data-brand-mark></span>
+          <span class="brand-word">Chrome <em>Lock</em></span>
+        </div>
+        <span class="poster-tag">Local profile vault</span>
+      </header>
+
+      <div class="poster-content">
+        <p class="eyebrow poster-eyebrow"><span class="poster-dot"></span> Private by design</p>
+        <h1 class="poster-title">A quiet vault for <em>your browser.</em></h1>
+        <p class="poster-lede">One password, one PIN, and a seal that holds when you walk away. Your tabs stay exactly where you left them — just out of sight.</p>
+      </div>
+
+      <div class="poster-dial" aria-hidden="true">
+        <span class="poster-dial__ticks"></span>
+        <span class="poster-dial__ring"></span>
+        <span class="poster-dial__dash"></span>
+        <span class="poster-dial__arc"></span>
+        <span class="poster-dial__core">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="9.6" r="3.1" fill="currentColor"/><path d="M9.8 11.6h4.4l1.5 7.8H8.3z" fill="currentColor"/></svg>
+        </span>
+      </div>
+
+      <footer class="poster-foot">
+        <div class="poster-steps" aria-label="Setup progress">
+          <span data-poster-step="1" class="is-active"><i>01</i> Password</span>
+          <span data-poster-step="2"><i>02</i> PIN</span>
+          <span data-poster-step="3"><i>03</i> Armed</span>
+        </div>
+        <p class="poster-privacy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          Stored locally. Never synced, never sent.
+        </p>
+      </footer>
+    </aside>
+
+    <main class="setup-main">
+      <div class="setup-topbar">
+        <span class="eyebrow">Chrome Lock · Setup</span>
+        <span class="eyebrow setup-topbar__right">Takes about a minute</span>
+      </div>
+
+      <div class="setup-content">
+        <div id="setupBoot" class="setup-boot" role="status" aria-live="polite">
+          <span class="setup-boot__spinner" aria-hidden="true"></span>
+          <span>Checking for an existing seal…</span>
+        </div>
+
+        <!-- Step 1 · Password -->
+        <section id="stepPassword" class="setup-step" data-step="1" hidden aria-labelledby="passwordHeading">
+          <div class="step-meta">
+            <span>Step 01 <span class="step-meta__sep">/</span> 02</span>
+            <span class="step-bars" aria-hidden="true"><i class="is-active"></i><i></i></span>
+          </div>
+          <h2 id="passwordHeading" class="setup-heading">Start with a <em>password.</em></h2>
+          <p class="setup-lede">This is the master key to your profile. Make it long enough to be hard to guess, and easy for you to remember.</p>
+
+          <form id="passwordForm" class="setup-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="newPassword">New password <span class="form-label__hint">8+ characters</span></label>
+              <div class="input-wrap">
+                <input class="text-input" id="newPassword" name="newPassword" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128" placeholder="A phrase only you would know" aria-describedby="strengthLabel passwordError">
+                <button class="icon-btn reveal-btn" type="button" data-reveal="newPassword" data-noun="password" aria-label="Show password" title="Show password">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                </button>
+              </div>
+              <div class="strength" id="strength" data-score="0">
+                <span class="strength__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="strength__label" id="strengthLabel">Use at least 8 characters</span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="confirmPassword">Confirm password</label>
+              <div class="input-wrap">
+                <input class="text-input" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128" placeholder="Type it once more" aria-describedby="passwordError">
+                <button class="icon-btn reveal-btn" type="button" data-reveal="confirmPassword" data-noun="password" aria-label="Show password" title="Show password">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="field-message" id="passwordError" role="alert" aria-live="assertive"></p>
+
+            <div class="setup-actions">
+              <button type="submit" id="passwordNextBtn" class="btn btn--primary btn--lg btn--block">
+                <span data-label>Continue to PIN</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <p class="setup-fineprint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 19 6v5.4c0 4.4-2.8 7.6-7 9.4-4.2-1.8-7-5-7-9.4V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.8 12 2.1 2.1 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Your password is hashed with PBKDF2 and stays on this device. Chrome Lock never sends it anywhere.</span>
+            </p>
+          </form>
+        </section>
+
+        <!-- Step 2 · PIN -->
+        <section id="stepPin" class="setup-step" data-step="2" hidden aria-labelledby="pinHeading">
+          <div class="step-meta">
+            <span>Step 02 <span class="step-meta__sep">/</span> 02</span>
+            <span class="step-bars" aria-hidden="true"><i class="is-active"></i><i class="is-active"></i></span>
+          </div>
+          <h2 id="pinHeading" class="setup-heading">Add a quick <em>PIN.</em></h2>
+          <p class="setup-lede">A fast way in when you don’t feel like typing your password. Use 4 to 8 digits — six or more makes it meaningfully stronger.</p>
+
+          <form id="pinForm" class="setup-form" novalidate>
+            <div class="form-field">
+              <label class="form-label" for="newPin">New PIN <span class="form-label__hint">4–8 digits</span></label>
+              <div class="input-wrap">
+                <input class="text-input text-input--pin" id="newPin" name="newPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="4 to 8 digits" aria-describedby="pinError">
+                <button class="icon-btn reveal-btn" type="button" data-reveal="newPin" data-noun="PIN" aria-label="Show PIN" title="Show PIN">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="confirmPin">Confirm PIN</label>
+              <div class="input-wrap">
+                <input class="text-input text-input--pin" id="confirmPin" name="confirmPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="8" placeholder="Type it once more" aria-describedby="pinError">
+                <button class="icon-btn reveal-btn" type="button" data-reveal="confirmPin" data-noun="PIN" aria-label="Show PIN" title="Show PIN">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12s3.4-6.1 9.4-6.1S21.4 12 21.4 12s-3.4 6.1-9.4 6.1S2.6 12 2.6 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="field-message" id="pinError" role="alert" aria-live="assertive"></p>
+
+            <div class="setup-actions">
+              <button type="button" id="pinBackBtn" class="btn btn--ghost btn--lg">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-14M11 6.5 5.5 12 11 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Back</span>
+              </button>
+              <button type="submit" id="pinSubmitBtn" class="btn btn--primary btn--lg setup-actions__grow">
+                <span data-label>Arm Chrome Lock</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <p class="setup-fineprint">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.8v4.6M12 15.7v.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>Repeated digits and simple sequences like 1234 or 0000 aren’t allowed. There is no recovery if you forget both credentials.</span>
+            </p>
+          </form>
+        </section>
+
+        <!-- Step 3 · Success -->
+        <section id="stepSuccess" class="setup-step setup-success" data-step="3" hidden aria-labelledby="successHeading">
+          <div class="success-art" aria-hidden="true">
+            <span class="success-ring success-ring--one"></span>
+            <span class="success-ring success-ring--two"></span>
+            <span class="success-seal">
+              <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="15.4" r="1.35" fill="currentColor"/><path d="M12 16.6v1.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+          </div>
+          <div class="step-meta">
+            <span>Seal ready</span>
+            <span class="step-bars" aria-hidden="true"><i class="is-active"></i><i class="is-active"></i></span>
+          </div>
+          <h2 id="successHeading" class="setup-heading">Chrome Lock is <em>armed.</em></h2>
+          <p class="setup-lede">This profile now has a seal. Chrome Lock will close over it after <strong>5 minutes</strong> of inactivity, when Chrome starts, or as soon as your screen locks — and you can seal it yourself at any time.</p>
+
+          <div class="cred-summary" aria-label="Credentials created">
+            <div class="cred-card">
+              <span class="cred-card__label">Password</span>
+              <strong class="cred-card__value">Created &amp; hashed</strong>
+              <span class="cred-card__meta">PBKDF2 · SHA-256</span>
+            </div>
+            <div class="cred-card">
+              <span class="cred-card__label">PIN</span>
+              <strong class="cred-card__value">Created &amp; hashed</strong>
+              <span class="cred-card__meta">Either one unlocks</span>
+            </div>
+          </div>
+
+          <div class="callout">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 21 19H3L12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.3v4.4M12 16.2v.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <p><strong>No recovery, by design.</strong> Chrome Lock has no account or backdoor. If you forget both your password and your PIN, the lock can only be removed by uninstalling the extension.</p>
+          </div>
+
+          <div class="success-actions">
+            <button type="button" id="lockNowAfterSetup" class="btn btn--ember btn--lg">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span data-label>Lock profile now</span>
+            </button>
+            <button type="button" id="openOptionsAfterSetup" class="btn btn--outline btn--lg">
+              <span>Open control room</span>
+            </button>
+          </div>
+          <p class="setup-fineprint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Tip: press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>L</kbd> to lock from anywhere. Change the shortcut at <span class="mono">chrome://extensions/shortcuts</span>.</span>
+          </p>
+        </section>
+
+        <!-- Already configured -->
+        <section id="alreadyView" class="setup-step setup-success" hidden aria-labelledby="alreadyHeading">
+          <div class="success-art" aria-hidden="true">
+            <span class="success-ring success-ring--one"></span>
+            <span class="success-ring success-ring--two"></span>
+            <span class="success-seal">
+              <svg viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.4c0 4.4-2.8 7.6-7 9.4-4.2-1.8-7-5-7-9.4V6l7-2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.8 12 2.1 2.1 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+          <div class="step-meta">
+            <span>Seal active</span>
+            <span class="step-bars" aria-hidden="true"><i class="is-active"></i><i class="is-active"></i></span>
+          </div>
+          <h2 id="alreadyHeading" class="setup-heading">Already <em>under seal.</em></h2>
+          <p class="setup-lede">Chrome Lock is already set up in this browser. Head to the control room to adjust auto-lock, change your password or PIN, or review recent activity.</p>
+          <div class="success-actions">
+            <button type="button" id="openOptionsAlready" class="btn btn--primary btn--lg">
+              <span>Open control room</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5L13 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" id="lockNowAlready" class="btn btn--outline btn--lg">
+              <span data-label>Lock profile now</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="setupToast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/lock-markup.js"></script>
+  <script type="module" src="scripts/setup.js"></script>
+</body>
+</html>
